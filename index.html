@@ -289,9 +289,9 @@ G.reclamarTodo = function () {
 })();
 </script>
 <script>(() => {
-const VERSION = 21, web = location.protocol.startsWith("http");
+const VERSION = 22, GAME_URL = "https://saulperezfal-bot.github.io/fragment-legends-infinite-3d/", web = location.protocol.startsWith("http");
 async function buscar(manual) {
-  if (!web) { if (manual) alert(`Tienes la versión ${VERSION}. Para que se actualice solo, sube el juego a internet (Netlify o GitHub Pages).`); return; }
+  if (!web) { if (manual && confirm("Este archivo local no puede actualizarse. ¿Quieres abrir la versión en línea?")) location.href = GAME_URL; return; }
   try {
     const r = await (await fetch("version.json?t=" + Date.now(), { cache: "no-store" })).json();
     const url = new URL(location.href);
